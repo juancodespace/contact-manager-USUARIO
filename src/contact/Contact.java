@@ -15,7 +15,11 @@ public class Contact {
     public String getName() { return name; } 
     public String getPhone() { return phone; } 
     public String getEmail() { return email; } 
- 
+    
+ // Método nuevo para la persistencia 
+    public String toDataString() { 
+        return name + ";" + phone + ";" + email; 
+    } 
     @Override 
     public String toString() { 
         return name + " - " + phone + " - " + email; 
