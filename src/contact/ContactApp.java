@@ -7,7 +7,7 @@ public class ContactApp {
 
     public static void main(String[] args) {
         ArrayList<Contact> contacts = new ArrayList<>();
-<<<<<<< HEAD
+
         if (contacts.isEmpty()) {
             System.out.println("No hay contactos cargados.");
         } else {
@@ -15,9 +15,7 @@ public class ContactApp {
                 System.out.println(c);
             }
         }
-    }
-}
-=======
+
         System.out.println("Contact Manager - Versión inicial");
         System.out.println("Copyright 2025 – Todos los derechos reservados");
 
@@ -54,4 +52,4 @@ public class ContactApp {
         }
     }
 }
->>>>>>> feature/add-contact
+
