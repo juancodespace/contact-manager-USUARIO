@@ -1,55 +1,71 @@
 package contact;
 
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class ContactApp {
 
+    private static List<Contact> contacts = new ArrayList<>();
+
     public static void main(String[] args) {
-        ArrayList<Contact> contacts = new ArrayList<>();
-
-        if (contacts.isEmpty()) {
-            System.out.println("No hay contactos cargados.");
-        } else {
-            for (Contact c : contacts) {
-                System.out.println(c);
-            }
-        }
-
-        System.out.println("Contact Manager - Versión inicial");
-        System.out.println("Copyright 2025 – Todos los derechos reservados");
-
         Scanner sc = new Scanner(System.in);
+        int option = 0;
+        do {
+            System.out.println("\n=== Contact Manager ===");
+            System.out.println("1. Agregar contacto");
+            System.out.println("2. Listar contactos");
+            System.out.println("3. Guardar contactos en archivo");
+            System.out.println("0. Salir");
+            System.out.print("Seleccione: ");
 
-        while (true) {
-            System.out.println("1) Agregar contacto");
-            System.out.println("2) Listar");
-            System.out.println("0) Salir");
-            String option = sc.nextLine();
-            if (option.equals("1")) {
-                System.out.print("Nombre: ");
-                String n = sc.nextLine();
+            option = Integer.parseInt(sc.nextLine());
+            switch (option) {
+                case 1:
+                    addContact(sc);
+                    break;
+                case 2:
+                    listContacts();
 
-                System.out.print("Teléfono: ");
-                String p = sc.nextLine();
-                System.out.print("Email: ");
-                String e = sc.nextLine();
-
-                contacts.add(new Contact(n, p, e));
-                System.out.println("Contacto agregado.\n");
+                    break;
+                case 3:
+                    saveContacts();
+                    break;
+                case 0:
+                    System.out.println("Saliendo...");
+                    break;
+                default:
+                    System.out.println("Opción inválida.");
             }
 
-            if (option.equals("2")) {
-                System.out.println("Listado de contactos:");
-                for (Contact c : contacts) {
-                    System.out.println(c);
-                }
-            }
+        } while (option != 0);
+    }
 
-            if (option.equals("0")) {
-                break;
-            }
+    private static void addContact(Scanner sc) {
+        System.out.print("Nombre: ");
+        String name = sc.nextLine();
+
+        System.out.print("Teléfono: ");
+        String phone = sc.nextLine();
+
+        System.out.print("Email: ");
+        String email = sc.nextLine();
+
+        contacts.add(new Contact(name, phone, email));
+        System.out.println("Contacto agregado.");
+    }
+
+    private static void listContacts() {
+        System.out.println("\n--- Lista de contactos ---");
+
+        for (Contact c : contacts) {
+            System.out.println(c);
         }
+
+    }
+
+    private static void saveContacts() {
+        ContactStorage.saveToFile(contacts);
     }
 }
 
